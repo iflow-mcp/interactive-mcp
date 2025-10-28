@@ -1,6 +1,7 @@
 import {
   pino,
   Logger,
+  LoggerOptions,
   TransportSingleOptions,
   TransportMultiOptions,
   TransportPipelineOptions,
@@ -24,7 +25,7 @@ if (process.env.NODE_ENV === 'development' && !fs.existsSync(logDir)) {
 
 const isDevelopment = process.env.NODE_ENV === 'development';
 
-const loggerOptions: pino.LoggerOptions = {
+const loggerOptions: LoggerOptions = {
   level: isDevelopment ? 'trace' : 'silent', // Default level
 };
 
